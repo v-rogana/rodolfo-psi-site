@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodolfo | Psicologia como Prática Deliberada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo: #3D3D8E;
+      --indigo-dark: #1E1E4A;
+      --indigo-deep: #12122E;
+      --indigo-light: #5C5CB8;
+      --indigo-glow: #7B7BDB;
+      --gold: #C9A84C;
+      --gold-dark: #A68A3A;
+      --gold-light: #E0C76E;
+      --cream: #FDFBF7;
+      --cream-alt: #F5F0E8;
+      --text: #1A1A1A;
+      --text-muted: #5C5C5C;
+      --border: #E0DDD5;
+      --font-display: 'Fraunces', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(61,61,142,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(61,61,142,0.04) 0%, transparent 70%),
+        var(--cream);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--indigo);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.1s backwards;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.2s backwards;
+      max-width: 900px;
+    }
+
+    .hero h1 em {
+      color: var(--indigo);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.4s backwards;
+    }
+
+    .hero-pillars {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.8s ease-out 0.6s backwards;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(61,61,142,0.06);
+      border: 1px solid rgba(61,61,142,0.12);
+      padding: 0.7rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--indigo-dark);
+    }
+
+    .hero-pill svg { width: 18px; height: 18px; stroke: var(--indigo); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator svg { width: 22px; height: 22px; }
+
+    /* ═══════════════════════════════════════════
+       SHARED
+    ═══════════════════════════════════════════ */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--indigo);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       PROBLEM (dark section)
+    ═══════════════════════════════════════════ */
+    .problem {
+      background: var(--indigo-deep);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 0% 100%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 0%, rgba(61,61,142,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .problem .section-label { color: var(--gold); }
+    .problem .section-title { color: var(--cream); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .problem-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .problem-card .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .problem-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+
+    .problem-card p {
+      font-size: 0.92rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .problem-card .source {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      opacity: 0.45;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .problem-callout {
+      margin-top: 3rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .problem-callout .icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .problem-callout p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .problem-callout strong { color: var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       METAPHOR (light)
+    ═══════════════════════════════════════════ */
+    .metaphor { background: var(--cream-alt); }
+
+    .metaphor-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .metaphor-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .metaphor-text p strong {
+      color: var(--text);
+    }
+
+    .quote-box {
+      background: var(--cream);
+      border-left: 4px solid var(--indigo);
+      padding: 2rem;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .quote-box p {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .quote-box cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .swim-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .swim-step {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .swim-step:hover {
+      transform: translateX(6px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .swim-step .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(61,61,142,0.08);
+      color: var(--indigo);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .swim-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .swim-step:last-child {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+
+    .swim-step:last-child .step-num {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* ═══════════════════════════════════════════
+       BANNER QUOTE
+    ═══════════════════════════════════════════ */
+    .banner-quote {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-quote::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .banner-quote blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 500;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.35;
+    }
+
+    /* ═══════════════════════════════════════════
+       THESIS (three cards)
+    ═══════════════════════════════════════════ */
+    .thesis { background: var(--cream); }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .thesis-card {
+      background: var(--cream-alt);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .thesis-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-color, var(--indigo));
+    }
+
+    .thesis-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+
+    .thesis-card .card-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .thesis-card .card-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--card-color, var(--indigo));
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .thesis-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .thesis-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .thesis-card.c1 { --card-color: #3D3D8E; }
+    .thesis-card.c2 { --card-color: #C9A84C; }
+    .thesis-card.c3 { --card-color: #6B8E6B; }
+
+    /* ═══════════════════════════════════════════
+       EVIDENCE
+    ═══════════════════════════════════════════ */
+    .evidence { background: var(--cream-alt); }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .ev-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .ev-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--indigo);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .ev-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+    .ev-card:hover::before { opacity: 1; }
+
+    .ev-card .ev-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .ev-card .big-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--indigo);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .ev-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .ev-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .ev-card .ev-source {
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      color: var(--indigo);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ═══════════════════════════════════════════
+       NON-DOGMATIC (dark section)
+    ═══════════════════════════════════════════ */
+    .nondogmatic {
+      background: var(--indigo-deep);
+      color: var(--cream);
+      position: relative;
+    }
+
+    .nondogmatic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .nondogmatic .section-label { color: var(--gold); }
+    .nondogmatic .section-title { color: var(--cream); }
+
+    .nondogmatic-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .nondogmatic-text p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .nondogmatic-text strong {
+      color: var(--gold);
+    }
+
+    .example-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .example-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .example-box p {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .example-box p:last-child { margin-bottom: 0; }
+
+    .example-box .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 1.5rem 0;
+    }
+
+    .example-box .tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-gestalt { background: rgba(107,142,107,0.2); color: #9BC49B; }
+    .tag-tcc { background: rgba(61,61,142,0.2); color: var(--indigo-glow); }
+
+    /* ═══════════════════════════════════════════
+       COMMUNICATION
+    ═══════════════════════════════════════════ */
+    .communication { background: var(--cream); }
+
+    .comm-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .comm-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .comm-text p strong {
+      color: var(--text);
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .skill-item {
+      background: var(--cream-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .skill-item svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--indigo);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-item h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       BRIDGE BANNER
+    ═══════════════════════════════════════════ */
+    .bridge-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bridge-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .bridge-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.3;
+    }
+
+    .bridge-banner p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       SKILLS SECTION (what I train)
+    ═══════════════════════════════════════════ */
+    .train { background: var(--cream-alt); }
+
+    .train-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .train-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .train-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+    }
+
+    .train-card svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--indigo);
+      margin-bottom: 1rem;
+    }
+
+    .train-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .train-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       FINAL QUESTION
+    ═══════════════════════════════════════════ */
+    .final-question {
+      background: var(--indigo-deep);
+      color: var(--cream);
+      text-align: center;
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    .final-question::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(61,61,142,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .final-question .section-label { color: var(--gold); }
+
+    .final-question h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-question h2 em {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .final-question p {
+      font-size: 1.1rem;
+      opacity: 0.7;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+    }
+
+    .final-question .answer {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--gold-light);
+      max-width: 700px;
+      margin: 2.5rem auto 0;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    /* ═══════════════════════════════════════════
+       CTA
+    ═══════════════════════════════════════════ */
+    .cta-section {
+      background: var(--cream);
+      text-align: center;
+      padding: 7rem 2rem;
+    }
+
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section h2 em { color: var(--indigo); font-weight: 500; }
+
+    .cta-section > p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--indigo);
+      color: white;
+      padding: 1.25rem 2.5rem;
+      border-radius: 100px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(61,61,142,0.3);
+    }
+
+    .cta-button:hover {
+      background: var(--indigo-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(61,61,142,0.4);
+    }
+
+    .cta-button svg {
+      width: 20px; height: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .cta-button:hover svg { transform: translateX(4px); }
+
+    .cta-secondary {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .cta-secondary a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: var(--indigo-deep);
+      color: var(--cream);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p { opacity: 0.5; font-size: 0.85rem; }
+
+    /* ═══════════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════════ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .problem-grid { grid-template-columns: 1fr; }
+      .metaphor-content { grid-template-columns: 1fr; gap: 2rem; }
+      .thesis-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .evidence-grid { grid-template-columns: 1fr; }
+      .nondogmatic-content { grid-template-columns: 1fr; gap: 2rem; }
+      .comm-content { grid-template-columns: 1fr; gap: 2rem; }
+      .train-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .hero-pillars { gap: 0.75rem; }
+    }
+
+    @media (max-width: 500px) {
+      .skills-list { grid-template-columns: 1fr; }
+      .hero-pill { font-size: 0.8rem; padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <div class="hero-label">Rodolfo &mdash; Psicologia &amp; Comunicação</div>
+    <h1>Psicoterapia é uma <em>habilidade</em></h1>
+    <p class="hero-sub">
+      Este espaço existe para explorar a ideia de que a excelência clínica não é um acidente &mdash; é uma habilidade construída por meio de prática deliberada, observação e feedback contínuo.
+    </p>
+    <div class="hero-pillars">
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Prática Deliberada
+      </div>
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Clínica Não Dogmática
+      </div>
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Comunicação &amp; Oratória
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Explore o manifesto</span>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════ PROBLEM ═══════ -->
+  <section class="problem">
+    <div class="container">
+      <span class="section-label">O problema</span>
+      <h2 class="section-title">Formamos psicólogos como se psicoterapia fosse um campo de conhecimento</h2>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span>
+          <h4>Centralização excessiva na teoria</h4>
+          <p>A formação prioriza a aquisição de conhecimento de diferentes linhas teóricas, enquanto a prática clínica real permanece completamente periférica.</p>
+        </div>
+        <div class="problem-card">
+          <span class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+          <h4>Eficácia estagnada há 40 anos</h4>
+          <p>Apesar da enorme expansão da literatura científica, a eficácia global da psicoterapia permanece essencialmente inalterada desde meados da década de 1980.</p>
+          <div class="source">Wampold &amp; Imel, 2015; Prochaska et al., 2019</div>
+        </div>
+        <div class="problem-card">
+          <span class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <h4>Resultados pioram com o tempo</h4>
+          <p>Terapeutas, em média, tendem a ter piores resultados clínicos com o passar dos anos. Experiência isolada não garante excelência.</p>
+          <div class="source">Goldberg et al., 2016</div>
+        </div>
+        <div class="problem-card">
+          <span class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+          <h4>Dogmatismo teórico</h4>
+          <p>Perspectivas teóricas são frequentemente apresentadas de forma dogmática, sem aprofundamento real em nenhuma delas. Visões contraditórias sem síntese.</p>
+        </div>
+      </div>
+
+      <div class="problem-callout">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <p>
+          <strong>Psicólogos passam anos falando sobre terapia, mas raramente aprendem a fazer terapia.</strong> É como passar anos na arquibancada, de costas para o jogo, comentando como ele deveria ser jogado &mdash; e então receber a camisa 10 na primeira vez em campo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ METAPHOR ═══════ -->
+  <section class="metaphor">
+    <div class="container">
+      <div class="metaphor-content">
+        <div class="metaphor-text">
+          <span class="section-label">A metáfora</span>
+          <h2 class="section-title">A escola de natação de Scott D. Miller</h2>
+          <p>
+            Imagine que você se matricula em uma escola de natação. Nos primeiros semestres, estuda <strong>teoricamente</strong> o nado borboleta. Depois, continua estudando como usar as mãos e as pernas. Em seguida, respiração.
+          </p>
+          <p>
+            E apenas nos últimos momentos do curso, é jogado numa piscina &mdash; <strong>sem a presença de um treinador</strong> que observe seu desempenho e ofereça feedback claro sobre como você está executando aquilo que passou anos aprendendo na teoria.
+          </p>
+          <p>
+            Esse é, em muitos aspectos, um retrato fiel da formação de psicoterapeutas no Brasil.
+          </p>
+        </div>
+
+        <div>
+          <div class="swim-steps">
+            <div class="swim-step">
+              <div class="step-num">1</div>
+              <p>Semestres estudando teoria do nado borboleta</p>
+            </div>
+            <div class="swim-step">
+              <div class="step-num">2</div>
+              <p>Mais teoria: mãos, pernas, coordenação motora</p>
+            </div>
+            <div class="swim-step">
+              <div class="step-num">3</div>
+              <p>Estudo teórico de respiração aquática</p>
+            </div>
+            <div class="swim-step">
+              <div class="step-num">4</div>
+              <p>Mais semestres de teoria: diferentes estilos de nado</p>
+            </div>
+            <div class="swim-step">
+              <div class="step-num">!</div>
+              <p><strong>Jogado na piscina sem treinador e sem feedback</strong></p>
+            </div>
+          </div>
+
+          <div class="quote-box" style="margin-top: 1.5rem;">
+            <p>"Na teoria não há diferença entre teoria e prática; na prática, sim."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ BANNER QUOTE ═══════ -->
+  <section class="banner-quote">
+    <blockquote>
+      "Excelência clínica não é um acidente. É uma habilidade construída. E, como toda habilidade complexa, ela pode &mdash; e precisa &mdash; ser treinada."
+    </blockquote>
+  </section>
+
+  <!-- ═══════ THREE THESES ═══════ -->
+  <section class="thesis">
+    <div class="container">
+      <span class="section-label">Teses centrais</span>
+      <h2 class="section-title">Três ideias que guiam este espaço</h2>
+      <p class="section-desc">Estas não são posições teóricas abstratas &mdash; são conclusões práticas baseadas em décadas de evidências sobre o que realmente funciona na psicoterapia.</p>
+
+      <div class="thesis-grid">
+        <div class="thesis-card c1">
+          <span class="card-emoji"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3D3D8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg></span>
+          <div class="card-label">Tese 1</div>
+          <h3>O terapeuta importa mais que a técnica</h3>
+          <p>A diferença de eficácia entre abordagens se torna insignificante quando comparada à diferença entre os próprios terapeutas. O fator mais importante da psicoterapia é o próprio terapeuta.</p>
+        </div>
+
+        <div class="thesis-card c2">
+          <span class="card-emoji"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <div class="card-label">Tese 2</div>
+          <h3>Excelência vem do treino, não do talento</h3>
+          <p>Os psicólogos com excelentes resultados não os têm porque nasceram talentosos. Eles treinam. Observam a própria prática. Recebem feedback específico.</p>
+        </div>
+
+        <div class="thesis-card c3">
+          <span class="card-emoji"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6B8E6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+          <div class="card-label">Tese 3</div>
+          <h3>A técnica serve a pessoa, não o contrário</h3>
+          <p>A técnica não pode se tornar identidade. Ela deve permanecer um instrumento a serviço da pessoa, do momento, do encontro e da relação terapêutica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ EVIDENCE ═══════ -->
+  <section class="evidence">
+    <div class="container">
+      <span class="section-label">Evidências</span>
+      <h2 class="section-title">O que a ciência mostra sobre a formação clínica</h2>
+      <p class="section-desc">Conclusões baseadas em literatura revisada por pares que fundamentam a necessidade de repensar como formamos psicoterapeutas.</p>
+
+      <div class="evidence-grid">
+        <div class="ev-card">
+          <div class="big-num">40+</div>
+          <h4>anos de estagnação</h4>
+          <p>A eficácia global da psicoterapia permanece essencialmente inalterada desde meados da década de 1980, apesar da expansão massiva de pesquisas e manuais.</p>
+          <div class="ev-source">Prochaska, Norcross &amp; Saul, 2019; Thomas, 2013</div>
+        </div>
+        <div class="ev-card">
+          <div class="big-num">5x</div>
+          <h4>mais relevante que a técnica</h4>
+          <p>A variabilidade entre terapeutas é significativamente maior do que a variabilidade entre abordagens na explicação de resultados clínicos.</p>
+          <div class="ev-source">Wampold &amp; Imel, 2015</div>
+        </div>
+        <div class="ev-card">
+          <span class="ev-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+          <h4>Experiência pode piorar resultados</h4>
+          <p>Terapeutas, em média, tendem a ter piores resultados clínicos com o passar dos anos quando não há prática deliberada e feedback sistemático.</p>
+          <div class="ev-source">Goldberg et al., 2016; Wampold &amp; Imel, 2015</div>
+        </div>
+        <div class="ev-card">
+          <span class="ev-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+          <h4>Fatores comuns superam fatores específicos</h4>
+          <p>Empatia, aliança terapêutica e expectativas positivas explicam mais os resultados do que técnicas e abordagens específicas.</p>
+          <div class="ev-source">Wampold, 2015; Norcross &amp; Lambert, 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ NON-DOGMATIC ═══════ -->
+  <section class="nondogmatic">
+    <div class="container">
+      <div class="nondogmatic-content">
+        <div class="nondogmatic-text">
+          <span class="section-label">Postura clínica</span>
+          <h2 class="section-title" style="color:var(--cream);">A clínica não é um laboratório de validação de teorias</h2>
+          <p>
+            Defendo uma posição <strong>deliberadamente não dogmática</strong> na clínica. A cosmovisão do terapeuta é inalienável na construção do processo terapêutico &mdash; mas a técnica não pode se tornar identidade.
+          </p>
+          <p>
+            Transformar um sistema teórico em regras rígidas aplicadas indistintamente a todos os casos significa inverter a lógica da clínica: o paciente deixa de ser o centro e passa a se tornar campo de aplicação de uma doutrina.
+          </p>
+          <p>
+            No final das contas, a psicoterapia não acontece no plano das teorias. <strong>Ela acontece na relação. E precisa estar a serviço dela.</strong>
+          </p>
+        </div>
+
+        <div>
+          <div class="example-box">
+            <span class="tag tag-gestalt">Exemplo &mdash; Gestalt-terapia</span>
+            <h4>Quando a autonomia precisa esperar</h4>
+            <p>
+              Um terapeuta gestáltico valoriza profundamente a autonomia do sujeito. Mas ao se deparar com um cliente em profunda desorganização emocional, paralisado diante de decisões básicas &mdash; aplicar rigidamente o princípio da autonomia seria coerência filosófica e, possivelmente, falha clínica.
+            </p>
+
+            <div class="divider"></div>
+
+            <span class="tag tag-tcc">Exemplo &mdash; TCC</span>
+            <h4>Quando a técnica precisa ceder à relação</h4>
+            <p>
+              Um terapeuta cognitivo-comportamental pode se deparar com um cliente em intenso sofrimento emocional, sem condições de refletir sobre esquemas ou distorções cognitivas. Sustentar o espaço e priorizar a relação naquele instante não é um erro clínico &mdash; é uma escolha guiada pela singularidade da pessoa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ COMMUNICATION ═══════ -->
+  <section class="communication">
+    <div class="container">
+      <div class="comm-content">
+        <div class="comm-text">
+          <span class="section-label">Comunicação &amp; Oratória</span>
+          <h2 class="section-title">A psicoterapia é uma forma sofisticada de comunicação</h2>
+          <p>
+            O terapeuta trabalha com palavras, silêncio, ritmo, escuta, perguntas, reformulações, validações, confrontações. <strong>Cada intervenção é um ato comunicativo</strong> que pode aproximar ou afastar o cliente do processo de mudança.
+          </p>
+          <p>
+            Da mesma forma, um comunicador de alta performance não se forma apenas lendo sobre comunicação &mdash; assim como um atleta não progride apenas estudando teoria. Ele precisa <strong>treinar componentes específicos</strong> que compõem o todo da sua expressão.
+          </p>
+          <p>
+            A lógica da Prática Deliberada propõe um processo intencional de treino, com observação da própria performance e feedback sobre aquilo que pode ser aprimorado.
+          </p>
+        </div>
+
+        <div class="skills-list">
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <h4>Entonação de voz</h4>
+            <p>Ênfase, ritmo e pausas</p>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <h4>Escuta precisa</h4>
+            <p>Atenção ao que emerge</p>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <h4>Gesticulação</h4>
+            <p>Expressão corporal intencional</p>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <h4>Regulação emocional</h4>
+            <p>Presença sob pressão</p>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h4>Ritmo e pausas</h4>
+            <p>O poder do silêncio</p>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+            <h4>Aliança terapêutica</h4>
+            <p>Construção de vínculo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ BRIDGE BANNER ═══════ -->
+  <section class="bridge-banner">
+    <h2>Compreender como a comunicação funciona não significa saber se comunicar bem</h2>
+    <p>Assim como na clínica, a diferença entre saber e saber fazer é enorme. E é exatamente nesse espaço &mdash; entre conhecimento e habilidade &mdash; que o treino se torna indispensável.</p>
+  </section>
+
+  <!-- ═══════ WHAT I TRAIN ═══════ -->
+  <section class="train">
+    <div class="container">
+      <span class="section-label">Habilidades treináveis</span>
+      <h2 class="section-title">O que pode ser treinado deliberadamente</h2>
+      <p class="section-desc">Escutar, responder, formular, comunicar, sustentar, tolerar, construir. Essas não são apenas ideias &mdash; são habilidades. E habilidades se desenvolvem com treino.</p>
+
+      <div class="train-grid">
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <h4>Escuta com precisão</h4>
+          <p>Captar não apenas o conteúdo, mas o subtexto, a emoção e o que não está sendo dito na sessão terapêutica.</p>
+        </div>
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <h4>Resposta contingente</h4>
+          <p>Responder de forma precisa e sensível ao que emerge na sessão, em tempo real, sem recorrer a fórmulas prontas.</p>
+        </div>
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h4>Formulação em tempo real</h4>
+          <p>Construir hipóteses clínicas no momento, integrando teoria, contexto e intuição treinada.</p>
+        </div>
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h4>Tolerância à incerteza</h4>
+          <p>Sustentar o não-saber sem recorrer a intervenções prematuras ou interpretações precipitadas.</p>
+        </div>
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <h4>Construção de aliança</h4>
+          <p>Estabelecer e reparar vínculos terapêuticos &mdash; o preditor mais robusto de bons resultados em psicoterapia.</p>
+        </div>
+        <div class="train-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <h4>Comunicação sensível</h4>
+          <p>Transmitir intervenções de forma que o cliente possa recebê-las &mdash; considerando timing, tom e contexto relacional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FINAL QUESTION ═══════ -->
+  <section class="final-question">
+    <span class="section-label">A pergunta que importa</span>
+    <h2>Em vez de perguntar <em>"qual a sua abordagem?"</em>, talvez devêssemos começar a perguntar:</h2>
+    <p class="answer">"Como você treina a sua prática?"</p>
+  </section>
+
+  <!-- ═══════ CTA ═══════ -->
+  <section class="cta-section">
+    <h2>Este espaço existe para explorar <em>exatamente isso</em></h2>
+    <p>
+      Psicoterapia como prática. Comunicação como habilidade. Excelência como construção deliberada. Se isso faz sentido para você, vamos conversar.
+    </p>
+    <p class="cta-secondary">
+      Psicologia &middot; Prática Deliberada &middot; Comunicação &amp; Oratória
+    </p>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-logo">Rodolfo</div>
+    <p>Psicoterapia como habilidade &mdash; Prática Deliberada &amp; Comunicação</p>
+    <p style="margin-top:0.5rem;">&copy; 2026 Rodolfo. Estudante de Psicologia</p>
+  </footer>
+
+</body>
+</html>
